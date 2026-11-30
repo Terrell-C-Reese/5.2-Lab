@@ -90,3 +90,35 @@ function validateConfirmPassword() {
 
   return fieldCheck(confirmPasswordInput, confirmPasswordError, message);
 }
+
+usernameInput.addEventListener("input", validateUsername);
+emailInput.addEventListener("input", validateEmail);
+passwordInput.addEventListener("input", validatePassword);
+confirmPasswordInput.addEventListener("input", validateConfirmPassword);
+
+registrationForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  formStatus.textContent = "";
+
+  const isUsernameValid = validateUsername();
+  const isEmailValid = validateEmail();
+  const isPasswordValid = validatePassword();
+  const isConfirmPasswordValid = validateConfirmPassword();
+
+  if (isUsernameValid && isEmailValid && isPasswordValid && isConfirmPasswordValid) {
+    localStorage.setItem("userSaved", usernameInput.value.trim());
+    formStatus.textContent = "Registration successful! Welcome, " + usernameInput.value.trim() + "!";
+
+    registrationForm.reset();
+    const totalInputs = [usernameInput, emailInput, passwordInput, confirmPasswordInput];
+    totalInputs.forEach(function (input) {
+      input.classList.remove("valid", "invalid");
+    });
+  } else {
+
+    const fieldInvalid = registrationForm.querySelector(".invalid");
+    if (fieldInvalid) {
+      fieldInvalid.focus();
+    }
+  }
+});
